@@ -1,17 +1,16 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+import forms from '@tailwindcss/forms';
+
+const config = {
   content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {
-      fontFamily: {
-        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
-      },
-    },
+    extend: {},
   },
-  plugins: [require('@tailwindcss/forms')],
-}
+  plugins: [
+    forms,
+  ],
+};
+
+export default config;

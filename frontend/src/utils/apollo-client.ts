@@ -1,16 +1,16 @@
 import { BookingFormData } from '@/components/BookingForm';
 import { TimeSlot } from '@/components/TimeSlotPicker';
 
-const APOLLO_CONFIG = {
+export const APOLLO_CONFIG = {
   appId: '666c199595e0c717cc164111',
   schedulingLink: 'caq-vb0-1ch',
 };
 
 // We need to load this from environment variables in a real app
-const APOLLO_API_KEY = process.env.NEXT_PUBLIC_APOLLO_API_KEY || '';
+export const APOLLO_API_KEY = process.env.NEXT_PUBLIC_APOLLO_API_KEY || '';
 
 // Apollo's Meetings Widget API endpoints
-const MEETINGS_API_BASE = 'https://api.apollo.io/scheduling';
+export const MEETINGS_API_BASE = 'https://api.apollo.io/scheduling';
 
 export async function getAvailableTimeSlots(date?: string): Promise<TimeSlot[]> {
   try {
@@ -53,7 +53,7 @@ export async function getAvailableTimeSlots(date?: string): Promise<TimeSlot[]> 
       throw new Error('Invalid API response format');
     }
 
-    return data.availableSlots.map((slot: any) => {
+    return data.availableSlots.map((slot: { start_time: string; id?: string; slot_id?: string }) => {
       console.log('Processing slot:', slot);
       return {
         date: new Date(slot.start_time).toISOString().split('T')[0],

@@ -4,10 +4,24 @@ declare global {
       initWidget: (config: {
         appId: string;
         schedulingLink: string;
-        parentElement?: HTMLElement;
+        prefilledFields?: {
+          name?: string;
+          emailaddress?: string;
+          companyname?: string;
+          companysize?: string;
+          industry?: string;
+        };
       }) => void;
     };
   }
+}
+
+export interface ApolloFormData {
+  fullName?: string;
+  email?: string;
+  companyName?: string;
+  companySize?: string;
+  industry?: string;
 }
 
 interface ApolloConfig {
@@ -16,101 +30,42 @@ interface ApolloConfig {
 }
 
 export const apolloConfig: ApolloConfig = {
-  appId: process.env.NEXT_PUBLIC_APOLLO_APP_ID || '',
-  schedulingLink: process.env.NEXT_PUBLIC_APOLLO_SCHEDULING_LINK || '',
+  appId: "666c199595e0c717cc164111",
+  schedulingLink: "caq-vb0-1ch",
 };
 
-// Validate configuration
-if (!apolloConfig.appId || !apolloConfig.schedulingLink) {
-  console.error(
-    'Apollo configuration is missing. Please make sure NEXT_PUBLIC_APOLLO_APP_ID and NEXT_PUBLIC_APOLLO_SCHEDULING_LINK are set in your .env.local file'
-  );
-}
+export const COMPANY_SIZES = [
+  '1-10',
+  '11-50',
+  '51-200',
+  '201-1000',
+  '1000+'
+] as const;
 
-// Initialize Apollo Meetings widget
-export function initApolloCalendar(elementId: string): void {
-  const element = document.getElementById(elementId);
-  if (!element) {
-    console.error(`Element with id "${elementId}" not found`);
-    return;
-  }
+export const INDUSTRIES = [
+  'Technology',
+  'Finance',
+  'Healthcare',
+  'Manufacturing',
+  'Retail',
+  'Other'
+] as const;
 
-  // Check if configuration is valid
-  if (!apolloConfig.appId || !apolloConfig.schedulingLink) {
-    console.error('Apollo configuration is missing. Please check your environment variables.');
-    return;
-  }
-
-  // First, add the script with onload configuration
-  const script = document.createElement('script');
-  script.type = 'text/javascript';
-  script.src = 'https://assets.apollo.io/js/meetings/meetings-widget.js';
-  
-  // Set up the onload configuration before loading the script
-  const onloadCode = `window.ApolloMeetings.initWidget({
-    appId: "${apolloConfig.appId}",
-    schedulingLink: "${apolloConfig.schedulingLink}",
-    fields: {
-      email: {
-        type: 'text',
-        required: true,
-        label: 'Email',
-        name: 'email'
-      },
-      fullName: {
-        type: 'text',
-        required: true,
-        label: 'Full name',
-        name: 'fullname'
-      },
-      company: {
-        type: 'text',
-        required: false,
-        label: 'Company name',
-        name: 'company'
-      },
-      companySize: {
-        type: 'select',
-        required: false,
-        label: 'Company size',
-        name: 'companysize',
-        options: [
-          { label: '1-10', value: '1-10' },
-          { label: '11-50', value: '11-50' },
-          { label: '51-200', value: '51-200' },
-          { label: '201-1000', value: '201-1000' },
-          { label: '1000+', value: '1000+' }
-        ]
-      },
-      industry: {
-        type: 'select',
-        required: false,
-        label: 'Company industry',
-        name: 'industry',
-        options: [
-          { label: 'Technology', value: 'technology' },
-          { label: 'Finance', value: 'finance' },
-          { label: 'Healthcare', value: 'healthcare' },
-          { label: 'Manufacturing', value: 'manufacturing' },
-          { label: 'Retail', value: 'retail' },
-          { label: 'Other', value: 'other' }
-        ]
-      }
+export function loadApolloScript(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (window.ApolloMeetings) {
+      resolve();
+      return;
     }
-  })`;
-  
-  script.onload = () => {
-    // Execute the configuration code
-    eval(onloadCode);
-  };
 
-  // Remove any existing scripts
-  const existingScript = document.getElementById('apollo-meetings-script');
-  if (existingScript) {
-    existingScript.remove();
-  }
+    const script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = 'https://assets.apollo.io/js/meetings/meetings-widget.js';
+    script.async = true;
+    
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Failed to load Apollo Meetings script'));
 
-  // Add the new script
-  script.id = 'apollo-meetings-script';
-  document.head.appendChild(script);
+    document.head.appendChild(script);
+  });
 }

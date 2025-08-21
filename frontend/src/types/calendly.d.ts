@@ -4,8 +4,8 @@ declare global {
       initInlineWidget: (config: {
         url: string;
         parentElement: HTMLElement | null;
-        prefill?: Record<string, any>;
-        utm?: Record<string, any>;
+        prefill?: Record<string, string | number | boolean>;
+        utm?: Record<string, string>;
       }) => void;
     };
   }

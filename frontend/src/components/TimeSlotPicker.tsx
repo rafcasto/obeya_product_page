@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Image from 'next/image';
 
 interface TimeSlotPickerProps {
   onSubmit: (selectedSlot: TimeSlot) => void;
@@ -63,10 +64,12 @@ export default function TimeSlotPicker({ onSubmit, onBack, availableSlots }: Tim
                 >
                   <div className="flex items-center space-x-3">
                     {slot.hostAvatar && (
-                      <img
+                      <Image
                         src={slot.hostAvatar}
-                        alt={slot.hostName}
-                        className="w-8 h-8 rounded-full"
+                        alt={slot.hostName || 'Host avatar'}
+                        width={32}
+                        height={32}
+                        className="rounded-full"
                       />
                     )}
                     <div className="text-left">
