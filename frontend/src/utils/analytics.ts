@@ -3,16 +3,7 @@ interface GtagParams {
   [key: string]: string | number | boolean | undefined | null | Record<string, unknown>;
 }
 
-declare global {
-  interface Window {
-    dataLayer: unknown[];
-    gtag: (
-      command: string,
-      target: string | Date,
-      params?: GtagParams
-    ) => void;
-  }
-}
+// GA4 types are in global.d.ts
 
 export const GA_TRACKING_ID = 'G-9XZKPG17H7';
 

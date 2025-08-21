@@ -2,32 +2,16 @@
 
 import { useEffect, useRef } from 'react';
 
-declare global {
-  interface Window {
-    ApolloMeetings: {
-      initWidget: (config: {
-        appId: string;
-        schedulingLink: string;
-        prefilledFields?: {
-          name?: string;
-          emailaddress?: string;
-          companyname?: string;
-          companysize?: string;
-          industry?: string;
-        };
-      }) => void;
-    };
-  }
+interface ApolloFormData {
+  fullName?: string;
+  email?: string;
+  companyName?: string;
+  companySize?: string;
+  industry?: string;
 }
 
 interface ApolloMeetingsWidgetProps {
-  formData?: {
-    fullName?: string;
-    email?: string;
-    companyName?: string;
-    companySize?: string;
-    industry?: string;
-  };
+  formData?: ApolloFormData;
   onScheduled?: () => void;
 }
 
@@ -55,7 +39,7 @@ export default function ApolloMeetingsWidget({ formData, onScheduled }: ApolloMe
             companysize: formData?.companySize || '',
             industry: formData?.industry || '',
           },
-        });
+        } as const);
         initialized.current = true;
         console.log('Apollo Meetings widget initialized');
       } catch (error) {
