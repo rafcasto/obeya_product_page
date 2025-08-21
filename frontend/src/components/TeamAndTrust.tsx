@@ -94,7 +94,9 @@ export default function TeamAndTrust() {
                   src={member.image}
                   alt={member.name}
                   fill
+                  sizes="(max-width: 768px) 192px, 192px"
                   className="object-cover"
+                  priority
                 />
               </div>
               <h3 className="text-lg font-semibold text-gray-900">{member.name}</h3>

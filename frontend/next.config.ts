@@ -1,7 +1,11 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const config = {
+  env: {
+    APOLLO_API_KEY: process.env.APOLLO_API_KEY,
+  },
+  experimental: {
+    serverActions: true
+  }
 };
 
-export default nextConfig;
+export default config;

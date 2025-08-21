@@ -1,0 +1,22 @@
+'use client';
+
+import { useEffect } from 'react';
+import Navigation from '@/components/Navigation';
+import Hero from '@/components/Hero';
+import { trackSectionView } from '@/utils/analytics';
+
+export default function Home() {
+  useEffect(() => {
+    // Track initial section views
+    trackSectionView('hero', 1, 100);
+  }, []);
+
+  return (
+    <div className="min-h-screen">
+      <Navigation />
+      <main>
+        <Hero />
+      </main>
+    </div>
+  );
+}

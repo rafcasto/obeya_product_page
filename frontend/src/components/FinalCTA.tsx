@@ -1,8 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { trackSectionView, trackCTAClick } from '@/utils/analytics';
+import dynamic from 'next/dynamic';
+
+const BookingCalendar = dynamic(() => import('./BookingCalendar'), {
+  ssr: false
+});
 
 export default function FinalCTA() {
+  const [showCalendar, setShowCalendar] = useState(false);
   const { ref, inView } = useInView({
     threshold: 0.5,
     triggerOnce: true
@@ -33,7 +39,10 @@ export default function FinalCTA() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
-                onClick={() => trackCTAClick('Book Demo', 'primary', 'final-cta', 11)}
+                onClick={() => {
+                  trackCTAClick('Book Demo', 'primary', 'final-cta', 11);
+                  setShowCalendar(true);
+                }}
                 className="w-full sm:w-auto bg-white px-8 py-4 text-lg font-semibold text-blue-600 rounded-md shadow-sm hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white focus:ring-offset-blue-600"
               >
                 Book a 20-min Demo
@@ -67,6 +76,15 @@ export default function FinalCTA() {
           </div>
         </div>
       </div>
+      {showCalendar && (
+        <BookingCalendar
+          onBookingComplete={() => {
+            console.log('Booking completed');
+            setShowCalendar(false);
+          }}
+          onClose={() => setShowCalendar(false)}
+        />
+      )}
     </section>
   );
 }
