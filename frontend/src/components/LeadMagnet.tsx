@@ -28,12 +28,12 @@ const metrics = [
 
 const quotes = [
   {
-    text: "The E3 Playbook transformed how we approach decisions. It's now our go-to framework.",
+    text: "The E3 Playbook transformed how we approach decisions. It&apos;s now our go-to framework.",
     author: "Michael Roberts",
     role: "CTO, InnovateCorp"
   },
   {
-    text: "Implementing these strategies led to immediate improvements in our team's effectiveness.",
+    text: "Implementing these strategies led to immediate improvements in our team&apos;s effectiveness.",
     author: "Lisa Chen",
     role: "Head of Product, TechFlow"
   },
@@ -95,7 +95,7 @@ export default function LeadMagnet() {
               {/* What's Included */}
               <div className="mb-8">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                  What's Included:
+                  What&apos;s Included:
                 </h3>
                 <ul className="space-y-3">
                   {resourceDetails.includes.map((item, index) => (

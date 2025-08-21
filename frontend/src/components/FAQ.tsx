@@ -20,7 +20,7 @@ const faqs = [
     answer: "Obeya is SOC 2 Type II certified and GDPR compliant. We use enterprise-grade encryption for all data, both in transit and at rest. Our platform undergoes regular security audits and penetration testing."
   },
   {
-    question: "What's your pricing model?",
+    question: "What&apos;s your pricing model?",
     answer: "We offer flexible pricing based on team size and needs. Plans start at $20/user/month for small teams. Enterprise pricing includes custom features, dedicated support, and volume discounts. All plans come with our 60-day satisfaction guarantee."
   },
   {
@@ -105,7 +105,7 @@ export default function FAQ() {
 
           <div className="mt-16 text-center">
             <p className="text-base text-gray-600">
-              Still have questions? We're here to help.
+              Still have questions? We&apos;re here to help.
             </p>
             <a
               href="#contact"

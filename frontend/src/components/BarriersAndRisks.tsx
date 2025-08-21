@@ -49,7 +49,7 @@ export default function BarriersAndRisks() {
             Common Concerns, Addressed
           </h2>
           <p className="text-lg text-gray-600 mb-12">
-            We've helped hundreds of teams transform their decision-making process. Here's how we address common concerns.
+            We&apos;ve helped hundreds of teams transform their decision-making process. Here&apos;s how we address common concerns.
           </p>
         </div>
 

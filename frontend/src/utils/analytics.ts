@@ -1,13 +1,15 @@
 // GA4 Configuration and Event Tracking
+interface GtagParams {
+  [key: string]: string | number | boolean | undefined | null | Record<string, unknown>;
+}
+
 declare global {
   interface Window {
-    dataLayer: any[];
+    dataLayer: unknown[];
     gtag: (
       command: string,
       target: string | Date,
-      params?: {
-        [key: string]: any;
-      }
+      params?: GtagParams
     ) => void;
   }
 }
@@ -22,8 +24,8 @@ export const initGA = () => {
   document.head.appendChild(script);
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    window.dataLayer.push(arguments);
+  window.gtag = function gtag(...args: unknown[]) {
+    window.dataLayer.push(args);
   };
   window.gtag('js', new Date());
   window.gtag('config', GA_TRACKING_ID);
@@ -61,7 +63,7 @@ export const trackFormInteraction = (
   startTime?: number
 ) => {
   const eventName = action === 'start' ? 'form_start' : 'form_submit';
-  const params: any = {
+  const params: GtagParams = {
     event_category: action === 'start' ? 'lead_generation' : 'conversion',
     form_type: formType,
     form_location: sectionName,
@@ -109,7 +111,7 @@ export const initUserSession = () => {
   return {
     sessionId: Date.now() + '_' + Math.random().toString(36).substr(2, 9),
     startTime: Date.now(),
-    actions: [] as any[],
+    actions: [] as UserAction[],
     maxScrollDepth: 0,
     sectionsViewed: [] as string[],
     formsStarted: [] as string[],
@@ -118,12 +120,29 @@ export const initUserSession = () => {
 };
 
 // Track user actions
+interface UserAction {
+  timestamp: number;
+  timeFromStart: number;
+  actionType: string;
+  [key: string]: unknown;
+}
+
+interface UserSession {
+  sessionId: string;
+  startTime: number;
+  actions: UserAction[];
+  maxScrollDepth: number;
+  sectionsViewed: string[];
+  formsStarted: string[];
+  ctasClicked: string[];
+}
+
 export const trackUserAction = (
-  userSession: any,
+  userSession: UserSession,
   actionType: string,
-  actionData: any
+  actionData: Record<string, unknown>
 ) => {
-  const action = {
+  const action: UserAction = {
     timestamp: Date.now(),
     timeFromStart: Date.now() - userSession.startTime,
     actionType,

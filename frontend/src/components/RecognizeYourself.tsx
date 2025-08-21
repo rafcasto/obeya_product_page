@@ -1,5 +1,5 @@
 import { trackSectionView } from '@/utils/analytics';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
 
 interface PainPoint {
@@ -54,7 +54,7 @@ export default function RecognizeYourself() {
             Recognize These Challenges?
           </h2>
           <p className="mt-4 text-lg text-gray-600">
-            If any of these scenarios sound familiar, you're not alone.
+            If any of these scenarios sound familiar, you&apos;re not alone.
           </p>
         </div>
         <div className="mt-12 max-w-3xl mx-auto">

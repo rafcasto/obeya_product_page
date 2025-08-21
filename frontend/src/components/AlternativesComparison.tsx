@@ -60,7 +60,7 @@ export default function AlternativesComparison() {
                     Common Challenge
                   </th>
                   <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
-                    Obeya's Advantage
+                    Obeya&apos;s Advantage
                   </th>
                 </tr>
               </thead>
